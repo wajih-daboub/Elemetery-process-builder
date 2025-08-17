@@ -1,0 +1,19 @@
+controller:
+  installPlugins:
+    - kubernetes:4144.v2347e833a_a_7
+    - workflow-aggregator:596.v8c21d236a_51
+    - git:5.2.1
+    - pipeline-stage-view:2.33
+  serviceType: ClusterIP
+  ingress:
+    enabled: true
+    annotations:
+      kubernetes.io/ingress.class: nginx
+    paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: jenkins
+            port:
+              number: 8080

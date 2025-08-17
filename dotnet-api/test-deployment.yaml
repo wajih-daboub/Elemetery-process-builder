@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dotnet-api-test
+  namespace: dotnet-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dotnet-api-test
+  template:
+    metadata:
+      labels:
+        app: dotnet-api-test
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dotnet-api
+  namespace: dotnet-api
+spec:
+  selector:
+    app: dotnet-api-test
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  type: ClusterIP

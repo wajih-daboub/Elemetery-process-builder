@@ -1,0 +1,61 @@
+executor: KubernetesExecutor
+postgresql:
+  enabled: false  # Disable the embedded PostgreSQL
+redis:
+  enabled: true  # Keep Redis enabled if needed
+data:
+  metadataConnection:
+    user: pfe_user
+    pass: pfe_password  # Matches POSTGRES_PASSWORD in postgres-deployment.yaml
+    host: postgres.database.svc.cluster.local  # External PostgreSQL service
+    port: 5432
+    db: pfe_db
+    protocol: postgresql
+    sslmode: disable
+initContainers:
+  waitForMigrations:
+    args:
+      - airflow
+      - db
+      - check-migrations
+      - --migration-wait-timeout=300  # Increase timeout to 5 minutes
+apiServer:
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "512Mi"
+    limits:
+      cpu: "500m"
+      memory: "1Gi"
+scheduler:
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "512Mi"
+    limits:
+      cpu: "500m"
+      memory: "1Gi"
+dagProcessor:
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "512Mi"
+    limits:
+      cpu: "500m"
+      memory: "1Gi"
+worker:
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "512Mi"
+    limits:
+      cpu: "500m"
+      memory: "1Gi"
+triggerer:
+  resources:
+    requests:
+      cpu: "200m"
+      memory: "512Mi"
+    limits:
+      cpu: "500m"
+      memory: "1Gi"
